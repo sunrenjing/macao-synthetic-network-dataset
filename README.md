@@ -26,6 +26,6 @@
 
 ## Power-flow parameters / 潮流计算参数
 
-Balanced three-phase model: nominal voltage 10 kV, system base 10 MVA, frequency 50 Hz; source voltage 1.0 pu at 0°; load power factor 0.95 lagging, Q = P × tan(arccos(0.95)). All lines use R = 0.16 Ω/km, X = 0.11 Ω/km, C = 0.39 nF/km and rated current 0.5 kA.
+Balanced three-phase model: nominal voltage 11 kV, system base 10 MVA, frequency 50 Hz; source voltage 1.0 pu at 0°; load power factor 0.95 lagging, Q = P × tan(arccos(0.95)). All lines use R = 0.16 Ω/km, X = 0.11 Ω/km, C = 0.39 nF/km and rated current 0.5 kA.
 
 三相平衡模型：额定电压 11 kV、系统基准容量 10 MVA、频率 50 Hz；电源电压 1.0 pu、相角 0°；负荷功率因数 0.95（感性），Q = P × tan(arccos(0.95))。线路统一采用 R = 0.16 Ω/km、X = 0.11 Ω/km、C = 0.39 nF/km，额定电流 0.5 kA。
