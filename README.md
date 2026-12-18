@@ -1,31 +1,26 @@
-# Macau medium-voltage test case / 澳门中压算例
+# Macau Synthetic Distribution Network / 澳门合成配电网
 
-1,641 nodes (25 sources and 1,616 aggregated loads), 308 feeders and 1,768 lines (1,616 in service and 152 open ties).
+[`case8504.m`](case8504.m) is a synthetic 11/0.4 kV distribution network in MATPOWER (case format v2).
 
-1,641 个节点（25 个电源、1,616 个聚合负荷）、308 条馈线、1,768 条线路（1,616 条投入、152 条常开联络线）。
+[`case8504.m`](case8504.m) 是澳门 11/0.4 kV 中低压合成配电网算例，采用 MATPOWER v2 格式。
 
-## nodes.csv / 节点
+| Network data / 网络数据 | Value / 数值 |
+| --- | ---: |
+| Buses / 母线 | 8,504 |
+| Sources / 电源 | 25 |
+| Branches / 支路 | 8,631 |
+| Distribution transformers / 配电变压器 | 1,616 |
+| Normally open ties / 常开联络线 | 152 |
+| Total active demand / 总有功负荷 | 914.927 MW |
+| System base / 基准容量 | 10 MVA |
 
-| Field | Meaning / 含义 |
-|---|---|
-| `node_id` | Node ID / 节点编号 |
-| `node_type` | `S`: source; `T`: aggregated MV load / `S`：电源；`T`：中压侧聚合负荷 |
-| `longitude` | Longitude (°) / 经度（°） |
-| `latitude` | Latitude (°) / 纬度（°） |
-| `load_kw` | Active demand in kW; positive means consumption / 有功负荷，单位：kW；正值表示消耗 |
-| `feeder_id` | Base feeder ID; blank for sources / 基准馈线编号；电源节点留空 |
+## Quick start / 快速运行
 
-## lines.csv / 线路
+With MATPOWER installed, run the following in the folder containing `case8504.m`.
 
-| Field | Meaning / 含义 |
-|---|---|
-| `from_node` | First endpoint, referring to `node_id` / 一端节点，对应 `node_id` |
-| `to_node` | Second endpoint, referring to `node_id` / 另一端节点，对应 `node_id` |
-| `length_m` | Routed line length (m) / 线路路径长度（m） |
-| `base_status` | Base configuration: `1` in service, `0` open / 基准方式：`1` 投入，`0` 断开 |
+安装 MATPOWER 后，在 `case8504.m` 所在目录运行以下命令。
 
-## Power-flow parameters / 潮流计算参数
-
-Balanced three-phase model: nominal voltage 11 kV, system base 10 MVA, frequency 50 Hz; source voltage 1.0 pu at 0°; load power factor 0.95 lagging, Q = P × tan(arccos(0.95)). All lines use R = 0.16 Ω/km, X = 0.11 Ω/km, C = 0.39 nF/km and rated current 0.5 kA.
-
-三相平衡模型：额定电压 11 kV、系统基准容量 10 MVA、频率 50 Hz；电源电压 1.0 pu、相角 0°；负荷功率因数 0.95（感性），Q = P × tan(arccos(0.95))。线路统一采用 R = 0.16 Ω/km、X = 0.11 Ω/km、C = 0.39 nF/km，额定电流 0.5 kA。
+```matlab
+[results, success] = runpf('case8504', mpoption('verbose', 0, 'out.all', 0));
+disp(success)
+```
