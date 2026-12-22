@@ -1,9 +1,9 @@
 function mpc = case8504
-%CASE8504  Synthetic Macau 11/0.4 kV distribution network.
+%CASE8504  Synthetic Macao 11/0.4 kV distribution network.
 % Balanced AC power flow, 50 Hz. Each island has one reference bus.
 % Use runpf with default options. Generator limits are unknown and
 % zero-filled. No OPF data or reactive limit enforcement.
-% Voltage limits follow Macau supply conditions, Art. 11.2.
+% Voltage limits follow Macao supply conditions, Art. 11.2.
 % LV lines represent parallel cables sized from downstream demand
 % at 0.4 kV and 375 A per cable, excluding voltage drop and losses.
 % Transformer series impedances use GB/T 10228-2023, Table 1, class F.
