@@ -1,4 +1,4 @@
-# Macau Synthetic Distribution Network / 澳门合成配电网
+# Macao Synthetic Distribution Network / 澳门合成配电网
 
 [`case8504.m`](case8504.m) is a synthetic 11/0.4 kV distribution network in MATPOWER (case format v2).
 
